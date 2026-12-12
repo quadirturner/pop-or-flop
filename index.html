@@ -878,10 +878,10 @@ function drawTL(){
   const floorV=minPos/2, lv=v=>Math.log10(Math.max(v,floorV));
   for(const p of pts){ for(const v of [p.m,p.base]){ const l=lv(v); if(l<lo)lo=l; if(l>hi)hi=l; } }
   let y0=Math.floor(lo),y1=Math.ceil(hi); if(y1<=y0) y1=y0+1;
-  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rm), Y=v=>T+(1-(lv(v)-y0)/(y1-y0))*(H-T-B);
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rm), Yl=l=>T+(1-(l-y0)/(y1-y0))*(H-T-B), Y=v=>Yl(lv(v));
   let g='';
   const ticks=[]; for(let e=y0;e<=y1;e++){ ticks.push(10**e); if(y1-y0<=2&&e<y1) ticks.push(3*10**e); }
-  for(const v of ticks){ const y=Y(v); g+=`<line x1="${L}" x2="${W-Rm}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${(y+4).toFixed(1)}" text-anchor="end">${esc(fmtN(v))}</text>`; }
+  for(const v of ticks){ const y=Yl(Math.log10(v)); g+=`<line x1="${L}" x2="${W-Rm}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${(y+4).toFixed(1)}" text-anchor="end">${esc(fmtN(v))}</text>`; }
   if(R.dated){
     const span=(x1-x0)/864e5, plotW=W-L-Rm;
     const s=new Date(x0); s.setHours(0,0,0,0);
