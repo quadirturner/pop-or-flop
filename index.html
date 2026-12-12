@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pop or Flop: free post analyzer for YouTube, Instagram and TikTok</title>
+<meta name="description" content="Free post performance analyzer. Drop your YouTube, Instagram, TikTok, X or LinkedIn analytics export to see which posts popped, which flopped, and what your best posts have in common. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://quadirturner.github.io/pop-or-flop/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e4002b'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e4002b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pop or Flop">
+<meta property="og:title" content="Pop or Flop: why do some posts pop and others flop?">
+<meta property="og:description" content="Free analyzer for YouTube, Instagram, TikTok, X and LinkedIn exports. Scores every post against its usual and shows what your hits have in common. Nothing is uploaded.">
+<meta property="og:url" content="https://quadirturner.github.io/pop-or-flop/">
+<meta property="og:image" content="https://quadirturner.github.io/pop-or-flop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pop or Flop","url":"https://quadirturner.github.io/pop-or-flop/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free post performance analyzer for creators. Drop a YouTube, Instagram, TikTok, X or LinkedIn analytics export to see which posts popped, which flopped, and what the best ones have in common. Runs in the browser; nothing is uploaded."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--red:light-dark(#e4002b,#ff3d57);--onred:light-dark(#fff,#0b0b0b);--grey:light-dark(#666,#9d9d9d);--line:light-dark(#dadada,#2c2c2c);--soft:light-dark(#f1f1f1,#1b1b1b);--f:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;border-top:12px solid var(--ink)}
+h1,h2,h3{font-family:var(--f);font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em}
+h3{font-size:18px;font-stretch:100%;font-weight:700;line-height:1.25}
+p{margin:0}a{color:inherit;text-underline-offset:3px}
+button{font:600 15px/1.1 var(--f);min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:var(--onred)}button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font:16px var(--f);color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0;min-height:44px;padding:8px 10px;max-width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:3px solid var(--ink)}
+.in{max-width:1240px;margin-inline:auto}
+.note{color:var(--grey);font-size:15px;max-width:70ch}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.brand{font:800 26px/1 var(--f);font-stretch:118%;margin-right:auto;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.brand i{width:16px;height:16px;background:var(--red);border-radius:50%;flex:none}
+.tools,.cl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<header class="top">
+  <p class="brand"><i aria-hidden="true"></i>Pop or Flop</p>
+  <div class="tools">
+    <button class="pri" id="bLoad" type="button">Load your export</button>
+    <button id="bPaste" type="button">Paste data</button>
+    <button id="bSample" type="button">Sample</button>
+    <button id="bSetup" type="button">Columns</button>
+  </div>
+  <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,text/csv,text/tab-separated-values" hidden>
+</header>
+
+<main>
+<style>
+.hero{border-top:0;padding-top:clamp(18px,3vw,32px)}
+.src{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;color:var(--grey);font-size:15px;margin-bottom:16px}
+.src b{color:var(--ink);font-weight:700}
+.src .tag{color:var(--red);font-weight:600}
+.msg{border:2px solid var(--red);padding:10px 14px;margin-bottom:16px;font-size:15px;max-width:80ch}
+#head{font-size:clamp(32px,4.6vw,52px);max-width:22ch;margin-bottom:14px;overflow-wrap:break-word}
+.lede{font-size:17px;max-width:64ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(16px,3vw,44px);margin-top:clamp(22px,3vw,34px);align-items:start}
+.figs{display:grid;gap:18px;border-top:3px solid var(--ink);padding-top:12px}
+.fig b{display:block;font:800 clamp(52px,6.4vw,88px)/.9 var(--f);font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig span{display:block;font-size:14px;color:var(--grey);margin-top:6px;line-height:1.35}
+.fig.hot b{color:var(--red)}
+.chart{margin:0;border-top:3px solid var(--ink);padding-top:12px}
+#tlw{height:clamp(260px,46vh,440px);position:relative;touch-action:pan-y}
+#tl{width:100%;height:100%;display:block}
+#tl text{font:13px var(--f);fill:var(--grey)}
+#tl .hl{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+#tl .tp{fill:var(--ink);font-weight:700}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 10px;width:max-content;max-width:min(270px,80%);display:none;z-index:2}
+.tip b{display:block;font-weight:700}
+.chart figcaption{font-size:14px;color:var(--grey);margin-top:8px}
+.jump{display:flex;gap:6px 18px;margin-top:clamp(22px,3vw,34px);font-size:15px;font-weight:600;padding-bottom:4px}
+.jump a{white-space:nowrap;flex:none}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:clamp(34px,10vw,56px)}}
+</style>
+<section class="band hero" aria-labelledby="head"><div class="in">
+  <div class="src" id="src" role="status"><span>Loading the sample…</span></div>
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <h1 id="head">What makes your posts pop?</h1>
+  <p class="lede">Drop your analytics export from YouTube, Instagram, Facebook, TikTok, X or LinkedIn anywhere on this page. Pop or Flop scores every post against its own usual and finds what your hits have in common. Your file is read in this browser and never uploaded.</p>
+  <div class="hgrid">
+    <div class="figs" id="figs"></div>
+    <figure class="chart">
+      <div id="tlw"><svg id="tl" role="img" aria-label="Timeline of posts"></svg><div class="tip" id="tip"></div></div>
+      <figcaption id="tlcap"></figcaption>
+    </figure>
+  </div>
+  <nav class="jump scroll" aria-label="Sections"><a href="#playbook">What to do next</a><a href="#patterns">Patterns</a><a href="#words">Words</a><a href="#posts">Every post</a><a href="#how">How to export</a></nav>
+</div></section>
+
+<style>
+.plays{margin-top:26px}
+.play{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:clamp(10px,3vw,44px);padding-block:20px;border-top:1px solid var(--line)}
+.play:first-child{border-top:3px solid var(--ink)}
+.play .big{font:800 clamp(44px,5.8vw,78px)/.9 var(--f);font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.play.up .big{color:var(--red)}
+.play h3{font-size:clamp(20px,2.3vw,27px);font-stretch:108%;font-weight:800;line-height:1.15;margin-bottom:6px}
+.play p{max-width:68ch}
+.play .try{margin-top:8px}
+.conf{font-size:14px;color:var(--grey);margin-top:8px}
+.conf.s{color:var(--ink);font-weight:600}
+@media(max-width:600px){.play{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="playbook"><div class="in">
+  <h2>What to do next</h2>
+  <p class="note" style="margin-top:8px">Patterns in your own numbers, strongest first. A pattern is not proof, so test each one on your next few posts.</p>
+  <div class="plays" id="plays"></div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,3vw,40px) clamp(20px,4vw,56px);margin-top:26px}
+.panel{border-top:3px solid var(--ink);padding-top:12px}
+.panel h3{margin-bottom:10px}
+.rw{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3.7em 2.8em;gap:10px;align-items:center;min-height:32px;font-size:15px}
+.rw .l{overflow-wrap:anywhere;line-height:1.25}
+.rw .l small{display:block;font-size:13px;color:var(--grey)}
+.trk{position:relative;height:14px;background:var(--soft)}
+.trk::before{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45}
+.trk i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.rw.best .trk i{background:var(--red)}
+.rw.lo .trk i{background:var(--grey)}
+.rw.few{opacity:.45}
+.rw .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rw .n{color:var(--grey);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.rw.ax{min-height:22px;color:var(--grey);font-size:13px}
+.rw.ax .v{font-weight:400}
+.t0{position:relative;height:18px}
+.t0 b{position:absolute;transform:translateX(-50%);font-weight:400}
+.pn{font-size:14px;color:var(--grey);margin-top:8px}
+.empty{color:var(--grey);font-size:15px;max-width:60ch}
+@media(max-width:420px){.rw{grid-template-columns:minmax(0,6.6em) minmax(0,1fr) 3.4em 2.3em;gap:8px}}
+</style>
+<section class="band" id="patterns"><div class="in">
+  <h2>When and how you post</h2>
+  <p class="note" style="margin-top:8px">Each bar is the middle post of a group, measured against its own usual: 1× is a normal day for you. Faded rows have fewer than three posts.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="band" id="words"><div class="in">
+  <h2>Words in your titles</h2>
+  <p class="note" style="margin-top:8px">Words that show up in at least three posts, compared with the posts that don't use them. Red marks a strong signal.</p>
+  <div class="pgrid" id="wgrid"></div>
+</div></section>
+
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 12px}
+#q{flex:1 1 220px}
+.seg{display:flex;flex-wrap:wrap}
+.seg button{margin-left:-2px}
+.seg button:first-child{margin-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tcount{color:var(--grey);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:3px solid var(--ink);font-size:13px;color:var(--grey);font-weight:600;padding:0 8px}
+th button{border:0;min-height:44px;padding:0;background:none;font:inherit;color:inherit;text-align:inherit;width:100%}
+th[aria-sort] button{color:var(--ink)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ttl{overflow-wrap:anywhere;min-width:12em}
+.vd{font-weight:700;white-space:nowrap}.vd.pop{color:var(--red)}.vd.flop,.vd.new{color:var(--grey)}
+.pager,.exp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.exp{margin-top:26px}
+#pg{color:var(--grey);font-size:14px}
+</style>
+<section class="band" id="posts"><div class="in">
+  <h2>Every post, scored</h2>
+  <div class="tbar">
+    <input id="q" type="search" placeholder="Search titles" aria-label="Search titles">
+    <div class="seg" role="group" aria-label="Filter posts">
+      <button type="button" id="fAll" data-f="all" aria-pressed="true">All</button>
+      <button type="button" id="fPop" data-f="pop" aria-pressed="false">Pops</button>
+      <button type="button" id="fFlop" data-f="flop" aria-pressed="false">Flops</button>
+      <button type="button" id="fNew" data-f="new" aria-pressed="false" hidden>Too new</button>
+    </div>
+    <span id="tcount"></span>
+  </div>
+  <div class="scroll">
+    <table class="stack" id="tbl">
+      <thead><tr>
+        <th data-k="date"><button type="button">Published</button></th>
+        <th data-k="title"><button type="button">Post</button></th>
+        <th data-k="m" class="num"><button type="button" id="thM">Views</button></th>
+        <th data-k="score" class="num"><button type="button">Score</button></th>
+        <th data-k="label"><button type="button">Verdict</button></th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="pager"><button type="button" id="prev">Previous</button><span id="pg"></span><button type="button" id="next">Next</button></div>
+  <div class="exp">
+    <button type="button" id="bCopySum">Copy summary</button>
+    <button type="button" id="bCopyTbl">Copy table for a spreadsheet</button>
+    <button type="button" id="bDl">Download scored CSV</button>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px clamp(20px,4vw,48px);margin-top:24px}
+.how>div{border-top:3px solid var(--ink);padding-top:10px}
+.how ol{padding-left:1.25em;margin:8px 0 8px}
+.how li{margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;margin-top:24px;border-top:3px solid var(--ink)}
+.steps div{padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
+.steps b{display:block;font:800 26px/1.1 var(--f);font-stretch:112%;margin-bottom:6px}
+.steps b em{font-style:normal;color:var(--red)}
+.faq{margin-top:24px;max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq details p{padding:0 0 14px;max-width:70ch}
+.sub{margin-top:clamp(36px,5vw,64px)}
+footer{padding:28px max(5vw,16px) 40px;border-top:12px solid var(--ink);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font-stretch:118%;font-weight:800}
+</style>
+<section class="band" id="how"><div class="in">
+  <h2>Get your export in two minutes</h2>
+  <p class="note" style="margin-top:8px">Pop or Flop reads the file your platform already gives you. One row per post works best. CSV, TSV and Excel files all work.</p>
+  <div class="how">
+    <div><h3>YouTube</h3><ol><li>Open YouTube Studio and go to Analytics.</li><li>Click Advanced mode and pick a date range.</li><li>Choose Export current view, then Comma-separated values.</li><li>Unzip it and drop <b>Table data.csv</b> here.</li></ol></div>
+    <div><h3>Instagram and Facebook</h3><ol><li>Open Meta Business Suite, then Insights, then Content.</li><li>Choose the account and the dates.</li><li>Click Export data and pick CSV.</li></ol><p class="note">Needs a professional (business or creator) account.</p></div>
+    <div><h3>TikTok</h3><ol><li>Open TikTok Studio on a computer and go to Analytics.</li><li>Download the data for your date range.</li></ol><p class="note">If the file has one row per day, it holds account totals, not posts. Paste a per-video list instead: title, date and views.</p></div>
+    <div><h3>X, LinkedIn and the rest</h3><ol><li>Open the platform's analytics and look for Export.</li><li>Drop the file as it comes.</li></ol><p class="note">Any sheet works if it has one row per post, a date and a number such as views.</p></div>
+  </div>
+
+  <h2 class="sub">How the score works</h2>
+  <div class="steps">
+    <div><b>Usual</b><p>For every post, the middle value of the ten posts published around it. That way a growing account isn't judged against its own past.</p></div>
+    <div><b>Score</b><p>The post's number divided by its usual. 1× is a normal result, 3× is three times normal.</p></div>
+    <div><b><em>Pop</em> or flop</b><p>A pop scored 2× or more. A flop scored half or less. Posts under three days old are left out while they gather views.</p></div>
+    <div><b>Signal</b><p>Each group is compared with the rest using a rank test (Mann-Whitney). Strong signal means p below 0.05 with at least five posts on each side.</p></div>
+  </div>
+
+  <h2 class="sub">Questions</h2>
+  <div class="faq">
+    <details><summary>Is my data uploaded anywhere?</summary><p>No. The file is read by your browser and stays on your device. There is no account, no server and no tracking of your numbers.</p></details>
+    <details><summary>Which platforms does it support?</summary><p>Anything that exports one row per post: YouTube Studio, Meta Business Suite (Instagram and Facebook), TikTok Studio, X, LinkedIn, Threads, Pinterest and scheduling tools such as Buffer or Later. If a column is guessed wrong, open Columns and pick the right one.</p></details>
+    <details><summary>Why compare each post with its usual instead of the average?</summary><p>Averages are pulled up by one viral post and pulled down by an old slow period. The middle of the posts around each post is a fairer yardstick, especially for accounts that are growing.</p></details>
+    <details><summary>How many posts do I need?</summary><p>At least eight to see scores, and thirty or more before patterns become reliable. More history gives clearer signals.</p></details>
+    <details><summary>Can I trust a "strong signal"?</summary><p>It means the difference is unlikely to be luck in your own data. It doesn't prove the cause: a weekday can look strong because your best ideas happened to go out on it. Treat every finding as an experiment to run.</p></details>
+    <details><summary>My dates look wrong.</summary><p>Some files write day/month and others month/day. Open Columns and set the date order by hand.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in"><p><b>Pop or Flop</b> · free, no account, nothing uploaded</p><p>Patterns, not promises. Test before you change everything.</p><p><a href="https://github.com/quadirturner/pop-or-flop">Source on GitHub</a></p></div></footer>
+
+<style>
+dialog{border:3px solid var(--ink);background:var(--bg);color:var(--ink);padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:20px;display:grid;gap:16px}
+.dlg h2{font-size:28px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px}
+.fl{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fl select{width:100%}
+.dact{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+textarea{width:100%;min-height:220px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#drop{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 90%,transparent);border:6px dashed var(--red);display:none;place-items:center;z-index:50;font:800 clamp(28px,5vw,48px)/1.1 var(--f);font-stretch:112%;text-align:center;padding:20px}
+#drop.on{display:grid}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;font-weight:600;display:none;z-index:60;max-width:calc(100vw - 32px)}
+</style>
+<dialog id="dSetup" aria-labelledby="dSetupH"><form class="dlg" method="dialog" id="fSetup">
+  <h2 id="dSetupH">Columns</h2>
+  <p class="note">Pop or Flop guessed what each column holds. Change anything that looks wrong.</p>
+  <div class="fgrid" id="setupBody"></div>
+  <div class="dact"><button type="button" id="sCancel">Cancel</button><button type="submit" class="pri" id="sApply">Apply</button></div>
+</form></dialog>
+
+<dialog id="dPaste" aria-labelledby="dPasteH"><form class="dlg" method="dialog" id="fPaste">
+  <h2 id="dPasteH">Paste data</h2>
+  <p class="note">Copy rows from a spreadsheet, including the header row, and paste them here. One row per post: a title, a date and a number such as views.</p>
+  <textarea id="pasteBox" aria-label="Pasted data" spellcheck="false"></textarea>
+  <div class="dact"><button type="button" id="pCancel">Cancel</button><button type="submit" class="pri" id="pGo">Analyze</button></div>
+</form></dialog>
+
+<dialog id="dCopy" aria-labelledby="dCopyH"><div class="dlg">
+  <h2 id="dCopyH">Copy this</h2>
+  <p class="note" id="copyNote">Your browser blocked automatic copying. Select the text below and copy it.</p>
+  <textarea id="copyBox" aria-label="Text to copy" readonly></textarea>
+  <div class="dact"><button type="button" class="pri" id="cClose">Done</button></div>
+</div></dialog>
+
+<div id="drop" aria-hidden="true">Drop your export to analyze it</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px">Pop or Flop needs JavaScript to read your file.</p></noscript>
+
+<script>
+{
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const p2=n=>String(n).padStart(2,'0');
+const fmtD=(d,t)=>d?MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+(t?' '+p2(d.getHours())+':'+p2(d.getMinutes()):''):'';
+const fmtShortD=d=>MON[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+function fmtN(v){
+  if(v==null||!isFinite(v)) return '–';
+  const sg=v<0?'−':'',a=Math.abs(v);
+  for(const [u,s] of [[1e9,'B'],[1e6,'M'],[1e3,'K']]){ if(a>=u*0.9995){ const x=a/u; return sg+(x>=10?Math.round(x):Math.round(x*10)/10)+s; } }
+  return sg+(a>=100?Math.round(a):Math.round(a*10)/10).toLocaleString('en-US');
+}
+function fmtX(v){ if(v==null||!isFinite(v)) return '–'; const r=Math.round(v*10)/10; if(r>=10) return Math.round(v)+'×'; if(v>=0.95) return r.toFixed(1)+'×'; return String(Math.round(v*100)/100)+'×'; }
+const fmtPct=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)*100)+'%';
+const pctW=r=>Math.round((1-r)*100)+'%';
+const fp=p=>p<0.001?'p < 0.001':'p = '+(p<0.01?p.toFixed(3):p.toFixed(2));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function med(a){ const n=a.length; if(!n) return NaN; const s=Float64Array.from(a).sort(); const h=n>>1; return n%2?s[h]:(s[h-1]+s[h])/2; }
+function erf(x){ const sg=x<0?-1:1; x=Math.abs(x); const t=1/(1+0.3275911*x); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(x*x)); return sg*y; }
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+function mwu(a,b){
+  const n1=a.length,n2=b.length,N=n1+n2; if(n1<2||n2<2) return 1;
+  const all=new Array(N); for(let i=0;i<n1;i++) all[i]=[a[i],0]; for(let i=0;i<n2;i++) all[n1+i]=[b[i],1];
+  all.sort((x,y)=>x[0]-y[0]);
+  let r1=0,ties=0;
+  for(let i=0;i<N;){ let j=i; while(j+1<N&&all[j+1][0]===all[i][0]) j++; const rank=(i+j)/2+1,t=j-i+1; if(t>1) ties+=t*t*t-t; for(let k=i;k<=j;k++) if(all[k][1]===0) r1+=rank; i=j+1; }
+  const u=r1-n1*(n1+1)/2,mu=n1*n2/2,sd=Math.sqrt(n1*n2/12*((N+1)-ties/(N*(N-1))));
+  if(!(sd>0)) return 1;
+  const z=Math.max(0,(Math.abs(u-mu)-0.5)/sd);
+  return Math.min(1,2*(1-Phi(z)));
+}
+
+/* ---------- reading values ---------- */
+const txt=v=>v==null?'':(typeof v==='object'&&v.d)?fmtD(v.d,v.t):String(v);
+const blank=v=>v==null||(typeof v==='string'&&v.trim()==='')||(typeof v==='object'&&!(v.d instanceof Date));
+const norm=h=>String(h).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9%]+/g,' ').trim();
+function decMode(vals){
+  let c=0,d=0;
+  for(const v of vals){ if(typeof v!=='string') continue; const s=v.replace(/[\s  %]/g,'');
+    if(/^-?\d+,\d{1,2}$/.test(s)||/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) c++;
+    else if(/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)||/^-?\d+\.\d+$/.test(s)) d++; }
+  return c>d?'comma':'dot';
+}
+function num(v,mode){
+  if(typeof v==='number') return isFinite(v)?v:NaN;
+  if(typeof v!=='string') return NaN;
+  let s=v.trim(); if(!s||/^(-|—|–|--|n\/?a|null|none)$/i.test(s)) return NaN;
+  let neg=false; if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}
+  s=s.replace(/[\s  '’]/g,'').replace(/^[$€£₺¥₹]+|[$€£₺¥₹]+$/g,'');
+  if(s.endsWith('%')) s=s.slice(0,-1);
+  let mul=1; const sm=s.match(/^(.*\d)([kmb])$/i); if(sm){ s=sm[1]; mul={k:1e3,m:1e6,b:1e9}[sm[2].toLowerCase()]; }
+  if(s.includes(',')&&s.includes('.')){ if(s.lastIndexOf(',')>s.lastIndexOf('.')) s=s.replace(/\./g,'').replace(',','.'); else s=s.replace(/,/g,''); }
+  else if(s.includes(',')){ if(mode==='comma'&&/^-?\d+,\d+$/.test(s)) s=s.replace(',','.'); else if(/^-?\d{1,3}(,\d{3})+$/.test(s)) s=s.replace(/,/g,''); else if(/^-?\d+,\d+$/.test(s)) s=s.replace(',','.'); else return NaN; }
+  else if(mode==='comma'&&/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  if(!/^-?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return NaN;
+  const x=parseFloat(s)*mul; return neg?-x:x;
+}
+function durS(v,mode){
+  if(v&&typeof v==='object'){ const d=v.d; if(d instanceof Date&&d.getFullYear()<1901) return d.getHours()*3600+d.getMinutes()*60+d.getSeconds(); return NaN; }
+  if(typeof v==='number') return v>=0?v:NaN;
+  if(typeof v!=='string') return NaN;
+  const s=v.trim(); if(!s) return NaN;
+  let m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?(?:\.\d+)?$/);
+  if(m) return m[3]!==undefined?(+m[1])*3600+(+m[2])*60+(+m[3]):(+m[1])*60+(+m[2]);
+  m=s.match(/^PT?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/i); if(m&&(m[1]||m[2]||m[3])) return (+(m[1]||0))*3600+(+(m[2]||0))*60+(+(m[3]||0));
+  m=s.match(/^(?:(\d+)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*m(?:in(?:utes?|s)?)?)?\s*(?:(\d+(?:\.\d+)?)\s*s(?:ec(?:onds?|s)?)?)?$/i); if(m&&(m[1]||m[2]||m[3])) return (+(m[1]||0))*3600+(+(m[2]||0))*60+(+(m[3]||0));
+  const x=num(s,mode); return isFinite(x)&&x>=0?x:NaN;
+}
+const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11,oca:0,sub:1,nis:3,haz:5,tem:6,agu:7,eyl:8,eki:9,kas:10,ara:11,ene:0,abr:3,ago:7,set:8,dic:11,mai:4,okt:9,dez:11,fev:1,avr:3,out:9,gen:0,mag:4,giu:5,lug:6,ott:9};
+const WKD=/^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|miercoles|jueves|viernes|sabado|domingo|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|segunda|terca|quarta|quinta|sexta|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)$/;
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/\./g,'');
+function monthOf(tok){ const t=fold(tok); if(t.length<3||WKD.test(t)) return -1; if(t.startsWith('juin')) return 5; if(t.startsWith('juil')) return 6; const k=t.slice(0,3); return Object.prototype.hasOwnProperty.call(MONTHS,k)?MONTHS[k]:-1; }
+function mk(y,mo,d,H,Mi,Se,t){
+  if(!(mo>=0&&mo<=11&&d>=1&&d<=31&&H>=0&&H<=23&&Mi>=0&&Mi<=59&&Se>=0&&Se<=59)) return null;
+  if(y<1990||y>2100) return null;
+  const dt=new Date(y,mo,d,H,Mi,Se); if(dt.getMonth()!==mo||dt.getDate()!==d) return null;
+  return {d:dt,t:!!t};
+}
+function ampm(H,s){ if(!s) return H; const v=s.toLowerCase().replace(/[\s.]/g,''); const pm=v==='pm'||v==='ös'; if(pm&&H<12) return H+12; if(!pm&&H===12) return 0; return H; }
+const ISO=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2})(?:[.,]\d+)?)?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?)?\s*(Z|UTC|GMT|[+-]\d{2}(?::?\d{2})?)?$/i;
+const NUMD=/^(\d{1,2})([\/.\-])(\d{1,2})\2(\d{4}|\d{2})(?:[,\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?)?$/i;
+function unix(x){ let ms; if(x>=1e9&&x<1e10) ms=x*1000; else if(x>=1e12&&x<1e13) ms=x; else return null; const d=new Date(ms),y=d.getFullYear(); return y>=1990&&y<=2100?{d,t:true,z:true}:null; }
+function named(s){
+  let str=s.replace(/(\d)(st|nd|rd|th)\b/gi,'$1');
+  let H=0,Mi=0,Se=0,t=false;
+  const tm=str.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*(a\.?\s?m\.?|p\.?\s?m\.?|öö|ös)?/i);
+  if(tm){ H=ampm(+tm[1],tm[4]); Mi=+tm[2]; Se=+(tm[3]||0); t=true; str=str.replace(tm[0],' '); }
+  const toks=str.split(/[\s,\/.\-]+/).filter(Boolean);
+  let mon=-1,day=-1,yr=-1;
+  for(const tk of toks){
+    if(/^\d+$/.test(tk)){ const v=+tk; if(tk.length===4){ if(yr<0) yr=v; } else if(day<0&&v>=1&&v<=31&&tk.length<=2) day=v; else if(yr<0&&tk.length===2&&day>=0) yr=2000+v; }
+    else if(mon<0){ const mm=monthOf(tk); if(mm>=0) mon=mm; }
+  }
+  if(mon<0||day<0||yr<0) return null;
+  return mk(yr,mon,day,H,Mi,Se,t);
+}
+function pdate(v,ord,hint){
+  if(v==null) return null;
+  if(typeof v==='object'){ if(v.d instanceof Date&&!isNaN(v.d)){ const y=v.d.getFullYear(); return y>=1990&&y<=2100?{d:v.d,t:!!v.t}:null; } return null; }
+  if(typeof v==='number') return hint?unix(v):null;
+  const s=String(v).trim(); if(!s||s.length>64) return null;
+  if(/^\d{9,13}$/.test(s)) return hint?unix(+s):null;
+  let m=s.match(ISO);
+  if(m){
+    const y=+m[1],mo=+m[2]-1,dd=+m[3],has=m[4]!==undefined;
+    const H=has?ampm(+m[4],m[7]):0,Mi=has?+m[5]:0,Se=has&&m[6]?+m[6]:0;
+    if(m[8]&&has){
+      const z=m[8].toUpperCase(); let off=0;
+      if(z[0]==='+'||z[0]==='-'){ const dg=z.slice(1).replace(':',''); off=(z[0]==='-'?-1:1)*((+dg.slice(0,2))*60+(dg.length>2?+dg.slice(2,4):0)); }
+      if(!mk(y,mo,dd,H,Mi,Se,true)) return null;
+      const d=new Date(Date.UTC(y,mo,dd,H,Mi,Se)-off*60000); return isNaN(d)?null:{d,t:true,z:true};
+    }
+    return mk(y,mo,dd,H,Mi,Se,has);
+  }
+  m=s.match(NUMD);
+  if(m){
+    let a=+m[1],b=+m[3],y=+m[4]; if(m[4].length===2) y+=2000;
+    const mo=ord==='dmy'?b:a, dd=ord==='dmy'?a:b, has=m[5]!==undefined;
+    return mk(y,mo-1,dd,has?ampm(+m[5],m[8]):0,has?+m[6]:0,has&&m[7]?+m[7]:0,has);
+  }
+  if(/\p{L}{3,}/u.test(s)) return named(s);
+  return null;
+}
+function dateOrder(vals){
+  let dm=0,md=0,dot=0,tot=0;
+  for(const v of vals){ if(typeof v!=='string') continue; const m=v.trim().match(/^(\d{1,2})([\/.\-])(\d{1,2})\2\d{2,4}/); if(!m) continue; tot++; if(m[2]==='.') dot++; const a=+m[1],b=+m[3]; if(a>12&&b<=12) dm++; else if(b>12&&a<=12) md++; }
+  if(!tot) return 'mdy'; if(dm>md) return 'dmy'; if(md>dm) return 'mdy'; return dot>tot/2?'dmy':'mdy';
+}
+
+/* ---------- files ---------- */
+function sniff(text){
+  const lines=text.split(/\r\n|\n|\r/).filter(l=>l.trim()!=='').slice(0,8);
+  const sep=(lines[0]||'').match(/^sep=(.)\s*$/i); if(sep) return {d:sep[1],skip:true};
+  let best=',',bs=-1;
+  for(const d of ['\t',';',',','|']){
+    const counts=lines.map(l=>{ let c=0,q=false; for(const ch of l){ if(ch==='"') q=!q; else if(ch===d&&!q) c++; } return c; });
+    const h=counts[0]; if(!h) continue;
+    const cons=counts.filter(c=>c===h).length/counts.length;
+    const sc=h*cons+(cons>=0.6?100:0);
+    if(sc>bs){bs=sc;best=d;}
+  }
+  return {d:best,skip:false};
+}
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  const {d,skip}=sniff(text);
+  if(skip) text=text.replace(/^[^\r\n]*(\r\n|\n|\r)?/,'');
+  const rows=[]; let row=[],f='',q=false,i=0; const n=text.length;
+  while(i<n){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i+=2;continue;} q=false; i++; continue; } let j=text.indexOf('"',i); if(j<0) j=n; f+=text.slice(i,j); i=j; continue; }
+    if(c==='"'&&f===''){ q=true; i++; continue; }
+    if(c===d){ row.push(f.trim()); f=''; i++; continue; }
+    if(c==='\r'||c==='\n'){ row.push(f.trim()); f=''; rows.push(row); row=[]; if(c==='\r'&&text[i+1]==='\n') i++; i++; continue; }
+    f+=c; i++;
+  }
+  if(f!==''||row.length){ row.push(f.trim()); rows.push(row); }
+  return rows;
+}
+function decodeText(buf){
+  const u=new Uint8Array(buf);
+  if(u[0]===0xEF&&u[1]===0xBB&&u[2]===0xBF) return new TextDecoder('utf-8').decode(u.subarray(3));
+  if(u[0]===0xFF&&u[1]===0xFE) return new TextDecoder('utf-16le').decode(u.subarray(2));
+  if(u[0]===0xFE&&u[1]===0xFF) return new TextDecoder('utf-16be').decode(u.subarray(2));
+  let z=0; const lim=Math.min(u.length,400); for(let i=1;i<lim;i+=2) if(u[i]===0) z++;
+  if(lim>20&&z>lim/4) return new TextDecoder('utf-16le').decode(u);
+  try{ return new TextDecoder('utf-8',{fatal:true}).decode(u); }catch(e){}
+  try{ return new TextDecoder((navigator.language||'').toLowerCase().startsWith('tr')?'windows-1254':'windows-1252').decode(u); }catch(e){ return new TextDecoder('utf-8').decode(u); }
+}
+let xlsxP=null;
+function ensureXLSX(){
+  if(window.XLSX) return Promise.resolve();
+  if(xlsxP) return xlsxP;
+  xlsxP=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=()=>window.XLSX?res():rej(new Error('The Excel reader did not start. Save the file as CSV and try again.'));
+    s.onerror=()=>{ xlsxP=null; rej(new Error('Could not load the Excel reader. Check your connection, or save the file as CSV and try again.')); };
+    document.head.appendChild(s);
+  });
+  return xlsxP;
+}
+function cellVal(c){
+  if(!c) return '';
+  if(c.t==='n'){
+    if(c.z&&window.XLSX.SSF.is_date(c.z)){ const p=window.XLSX.SSF.parse_date_code(c.v); if(p) return {d:new Date(p.y,p.m-1,p.d,p.H,p.M,Math.floor(p.S)),t:(c.v%1)!==0}; }
+    return c.v;
+  }
+  if(c.t==='d') return {d:c.v instanceof Date?c.v:new Date(c.v),t:true};
+  if(c.t==='e') return '';
+  return c.v==null?'':String(c.v).trim();
+}
+function sheetRows(ws){
+  if(!ws||!ws['!ref']) return [];
+  const X=window.XLSX,R=X.utils.decode_range(ws['!ref']),out=[];
+  const last=Math.min(R.e.r,R.s.r+60000);
+  for(let r=R.s.r;r<=last;r++){ const row=[]; for(let c=R.s.c;c<=R.e.c;c++) row.push(cellVal(ws[X.utils.encode_cell({r,c})])); out.push(row); }
+  return out;
+}
+
+/* ---------- tables and columns ---------- */
+const TOTAL=/^(total|totals|grand total|summary|sum|average|averages|toplam|ortalama)$/i;
+const DATEH=/(publish|posted|post time|post date|created|upload|\bdate\b|\btime\b|yayin|tarih|fecha|datum|\bwhen\b|zaman)/;
+const DATEX=/(watch|duration|average|avg|spent|retention|updated|modified|play time|view time|watched|sure)/;
+function buildTable(rows){
+  rows=rows.filter(r=>r.some(c=>!blank(c)));
+  if(rows.length<2) throw new Error('This file has no rows to read. Check that it has a header row and at least one post.');
+  let hi=0,hs=-1;
+  for(let r=0;r<Math.min(6,rows.length-1);r++){
+    const k=rows[r].filter(c=>typeof c==='string'&&c.trim()!==''&&!isFinite(num(c,'dot'))).length;
+    if(k>hs){hs=k;hi=r;}
+  }
+  let width=0; for(let r=hi;r<rows.length;r++) width=Math.max(width,rows[r].length);
+  const seen={}, hdr=[];
+  for(let i=0;i<width;i++){
+    let h=txt(rows[hi][i]).trim()||('Column '+(i+1));
+    if(seen[h]){ seen[h]++; h=h+' ('+seen[h]+')'; } else seen[h]=1;
+    hdr.push(h);
+  }
+  const data=rows.slice(hi+1).map(r=>{ const a=r.slice(0,width); while(a.length<width) a.push(''); return a; });
+  if(!data.length) throw new Error('This file has a header row but no posts under it.');
+  return {hdr,data};
+}
+function prof(hdr,data){
+  return hdr.map((h,ci)=>{
+    const vals=[]; for(const r of data){ const v=r[ci]; if(!blank(v)) vals.push(v); }
+    const step=Math.max(1,Math.ceil(vals.length/800)), smp=vals.filter((_,i)=>i%step===0);
+    const nh=norm(h), mode=decMode(smp), ord=dateOrder(smp), hint=DATEH.test(nh)&&!DATEX.test(nh);
+    let nu=0,da=0,du=0,len=0,ht=0; const set=new Set();
+    for(const v of smp){ if(isFinite(num(v,mode))) nu++; if(pdate(v,ord,hint)) da++; if(isFinite(durS(v,mode))) du++; const s=txt(v); len+=s.length; set.add(s); if(/^https?:\/\//i.test(s)) ht++; }
+    const k=smp.length||1, ex=vals.length?txt(vals[0]):'';
+    return {h,nh,ci,n:vals.length,mode,ord,hint,num:nu/k,date:da/k,dur:du/k,len:len/k,uniq:set.size/k,nuniq:set.size,http:ht/k,ex:ex.length>26?ex.slice(0,25)+'…':ex,mid:smp.length?med(smp.map(v=>num(v,mode)).filter(isFinite)):NaN};
+  });
+}
+const ROLES=[['metric','Success metric'],['date','Published'],['title','Title or caption'],['dur','Video length'],['type','Format'],['likes','Likes'],['comments','Comments'],['shares','Shares'],['saves','Saves'],['link','Link']];
+function detectMap(P,pref){
+  const used=new Set(),m={};
+  ROLES.forEach(r=>m[r[0]]=-1);
+  const free=p=>!used.has(p.ci);
+  const pick=(role,ci)=>{ if(ci>=0){ m[role]=ci; used.add(ci); } };
+  const named=(rxs,ok,ex)=>{ for(const rx of rxs){ const c=P.find(p=>free(p)&&rx.test(p.nh)&&(!ex||!ex.test(p.nh))&&ok(p)); if(c) return c.ci; } return -1; };
+  const isNum=p=>p.num>=0.6&&p.n>0;
+  const MX=/(\brate\b|ratio|\bper\b|average|\bavg\b|percent|%|\bctr\b|duration|\btime\b|unique|viewers|swiped|\bfrom\b|\bby\b|share of|\bcost\b|\bcpm\b|\bcpc\b|earn|revenue|\brpm\b|retention|ortalama|\boran)/;
+  let mc=-1;
+  if(pref){ const c=P.find(p=>p.nh===pref&&isNum(p)); if(c) mc=c.ci; }
+  if(mc<0) mc=named([/^views?$/,/^(video )?views?\b/,/\bviews?\b|goruntulenme|izlenme|visualizaciones|vistas|aufrufe|\bvues\b|visualizzazioni/,/\bplays?\b/,/^reach$/,/\breach\b|erisim/,/\bimpressions?\b|gosterim/,/\bengagements?\b|etkilesim/,/\b(likes?|reactions?)\b|begeni/],isNum,MX);
+  if(mc<0){ const IDX=/(\bid\b|identifier|number|^#|year|hour|day|month|week|rate|%|duration|time|date|avg|average|percent|length|sure)/; let bm=-Infinity; for(const p of P){ if(!isNum(p)||IDX.test(p.nh)||!(p.mid>bm)) continue; bm=p.mid; mc=p.ci; } }
+  pick('metric',mc);
+  const isDate=p=>p.date>=0.6;
+  let dc=named([/publish|yayin/,/posted|post time|post date|upload|created/,/\bdate\b|\btime\b|tarih|fecha|datum|zaman/],isDate,DATEX);
+  if(dc<0){ const c=P.filter(p=>free(p)&&p.date>=0.8).sort((a,b)=>b.date-a.date)[0]; if(c) dc=c.ci; }
+  pick('date',dc);
+  const isText=p=>p.num<0.5&&p.date<0.5&&p.len>=2;
+  let tc=named([/^video title$/,/^(post )?title$/,/\btitle\b|baslik|basligi|titulo|titel|titre/,/\bcaption\b/,/post message|^message$/,/\bdescription\b|aciklama/,/^(post )?text$/,/^name$/,/^(post|content)$/],isText,/(\bid|url|link)$/);
+  if(tc<0){ const c=P.filter(p=>free(p)&&isText(p)&&p.http<0.5&&p.uniq>0.5).sort((a,b)=>b.len-a.len)[0]; if(c&&c.len>=8) tc=c.ci; }
+  pick('title',tc);
+  pick('dur',named([/^(video )?(duration|length)\b/,/\bduration\b|\blength\b|^sure$|^video suresi$/],p=>p.dur>=0.6,/(average|avg|view|watch|per|title|caption|ortalama)/));
+  pick('type',named([/post type|media type|content type|media product type/,/^(type|format|tur|tip|formato)$/,/\b(type|format)\b/],p=>p.nuniq<=15&&p.num<0.5&&p.n>0,null));
+  const R2=/(rate|per |%|ratio|average|avg|dislike|unique|cost|oran)/;
+  pick('likes',named([/^likes?$/,/\blikes?\b|\breactions?\b|begeni|me gusta|hearts?/],isNum,R2));
+  pick('comments',named([/^comments?( added)?$/,/\bcomments?\b|yorum|replies/],isNum,R2));
+  pick('shares',named([/^shares?$/,/\bshares?\b|reposts?|retweets?|paylas/],isNum,/(rate|per |%|ratio|share of|average|avg|cost|oran)/));
+  pick('saves',named([/^saves?$/,/\bsaves?\b|\bsaved\b|bookmarks?|kaydet|favorites?/],isNum,R2));
+  pick('link',named([/permalink/,/\burl\b/,/\blink\b|baglanti/],p=>p.http>=0.5,null));
+  return m;
+}
+
+/* ---------- state ---------- */
+const S={table:null,prof:null,map:null,name:'',sample:false,order:'auto',sheets:null,sheet:0,res:null,sortK:'score',sortD:-1,filter:'all',q:'',page:0,tl:[]};
+const PK='popflop:v1';
+let prefs={}; try{ prefs=JSON.parse(localStorage.getItem(PK)||'{}')||{}; }catch(e){ prefs={}; }
+const savePrefs=()=>{ try{ localStorage.setItem(PK,JSON.stringify(prefs)); }catch(e){} };
+
+/* ---------- analysis ---------- */
+const DUR=[[0,15,'Under 15s','under-15-second'],[15,30,'15–30s','15–30 second'],[30,60,'30–60s','30–60 second'],[60,180,'1–3 min','1–3 minute'],[180,600,'3–10 min','3–10 minute'],[600,1200,'10–20 min','10–20 minute'],[1200,1e12,'20 min+','20-minute-plus']];
+const GAP=[[0,1,'Under 1 day','less than a day after the last one'],[1,2,'1–2 days','1–2 days after the last one'],[2,4,'2–4 days','2–4 days after the last one'],[4,8,'4–8 days','4–8 days after the last one'],[8,1e9,'8+ days','8 or more days after the last one']];
+const FEATS=[
+  ['num','a number',/\d/,'Put a number in your next five titles.','Try a few titles without numbers.'],
+  ['q','a question',/\?/,'Phrase your next few titles as questions.','Turn a few question titles into statements.'],
+  ['you','“you” or “your”',/(^|[^\p{L}])(you|your|youre|you're|yours|sen|senin|siz|sizin)(?![\p{L}])/iu,'Speak to the viewer: use “you” in your next titles.','Try titles about the subject, not the viewer.'],
+  ['emoji','an emoji',/\p{Extended_Pictographic}/u,'Add one emoji to a few titles.','Drop the emojis from your next titles.'],
+  ['caps','a word in CAPS',/(^|[^\p{L}])\p{Lu}{3,}(?![\p{L}])/u,'Put one key word in CAPS in a few titles.','Leave CAPS words out for a while.'],
+  ['ex','an exclamation mark',/!/,'Try an exclamation mark on a few titles.','Drop the exclamation marks.'],
+  ['hash','hashtags',/(^|\s)#[\p{L}\p{N}_]+/u,'Add two or three relevant hashtags to your next posts.','Cut back on hashtags.'],
+  ['open','a How, Why or What opener',/^\s*["'“‘]?(how|why|what|when|which|who|nasıl|nasil|neden|niye|niçin|hangi|kim)(?![\p{L}])/iu,'Open your next titles with How, Why or What.','Start titles with the subject instead.'],
+  ['br','brackets',/[\[(]/,'Add a bracketed tag such as (explained) to a few titles.','Drop the brackets.']
+];
+const STOP=new Set(('a an the and or but if of to in on at by for with from up down about into over under after before is are was were be been being it its this that these those i me my mine we us our you your he him his she her they them their what which who whom how why when where all any both each few more most other some such no nor not only own same so than too very can will just should now do does did done have has had having as there here out off then once get got one two also im ive dont cant wont doesnt didnt isnt arent vs via per let lets make makes made new top best ever never every much many like really thing things way ways part video videos shorts short reel reels post posts episode ep amp '+
+'ve ile bir bu şu da de ki mi mı mu mü ne için gibi çok daha en ama veya ya her hiç kadar sonra önce olan olarak ben sen biz siz onlar var yok değil diye bunu şunu buna şuna ise ise hem ya da artık bile '+
+'el la los las un una unos unas y o en con por para del al que es son se lo su sus como más pero sin sobre muy ya le les mi tu '+
+'der die das und oder ein eine ist sind mit für von zu auf im den dem des nicht le les et ou des du au aux est sont pour par avec sur pas plus il elle').split(/\s+/));
+function tokens(s){
+  const out=new Set(); const t=s.toLowerCase().replace(/https?:\/\/\S+/g,' ');
+  for(const m of t.matchAll(/[#@]?[\p{L}\p{N}][\p{L}\p{N}_'’-]*/gu)){
+    let w=m[0]; if(w[0]==='@') continue;
+    w=w.replace(/['’](s|ın|in|un|ün|nın|nin|nun|nün|a|e|ya|ye|da|de|ta|te|dan|den|tan|ten|ı|i|u|ü|la|le)?$/u,'').replace(/[-_'’]+$/,'');
+    const core=w[0]==='#'?w.slice(1):w;
+    if(core.length<3||/^\d+$/.test(core)||STOP.has(core)) continue;
+    out.add(w);
+  }
+  return out;
+}
+function groups(A,keyFn,labels){
+  const mp=new Map();
+  for(const p of A){ const k=keyFn(p); if(k==null) continue; if(!mp.has(k)) mp.set(k,[]); mp.get(k).push(p.score); }
+  const arr=[...mp].map(([k,sc])=>({k,sc,n:sc.length,md:med(sc),lab:labels(k)}));
+  for(const g of arr){ const rest=[]; for(const h of arr) if(h!==g) for(const x of h.sc) rest.push(x); g.restN=rest.length; g.rest=med(rest); g.ratio=g.md/g.rest; g.p=(g.n>=3&&rest.length>=3)?mwu(g.sc,rest):1; }
+  return arr;
+}
+const useful=gs=>gs.filter(g=>g.n>=3).length>=2;
+function analyze(){
+  const T=S.table,m=S.map,P=S.prof;
+  const ord=S.order==='auto'?(m.date>=0?P[m.date].ord:'mdy'):S.order;
+  const mode=ci=>ci>=0?P[ci].mode:'dot';
+  const hint=m.date>=0&&P[m.date].hint;
+  const posts=[]; let skip=0,nodate=0,tz=false;
+  const numOr=(r,ci)=>ci<0?NaN:num(r[ci],mode(ci));
+  T.data.forEach((r,ri)=>{
+    const ttl=m.title>=0?txt(r[m.title]).replace(/\s+/g,' ').trim():'';
+    if(TOTAL.test(txt(r[0]).trim())||TOTAL.test(ttl)) return;
+    const v=num(r[m.metric],mode(m.metric)); if(!isFinite(v)){ skip++; return; }
+    let d=null,t=false;
+    if(m.date>=0){ const pd=pdate(r[m.date],ord,hint); if(!pd){ nodate++; return; } d=pd.d; t=pd.t; if(pd.z) tz=true; }
+    posts.push({ri,title:ttl,d,t,m:Math.max(0,v),likes:numOr(r,m.likes),comments:numOr(r,m.comments),shares:numOr(r,m.shares),saves:numOr(r,m.saves),dur:m.dur>=0?durS(r[m.dur],mode(m.dur)):NaN,type:m.type>=0?txt(r[m.type]).trim():'',link:m.link>=0?txt(r[m.link]).trim():''});
+  });
+  const dated=m.date>=0;
+  if(dated) posts.sort((a,b)=>a.d-b.d);
+  const now=Date.now();
+  posts.forEach((p,i)=>{ p.i=i; p.fresh=dated&&(now-p.d.getTime())<3*864e5; });
+  const gmed=med(posts.map(p=>p.m))||0, c=Math.max(1,gmed*0.02);
+  const pool=posts.filter(p=>!p.fresh), pos=new Map(pool.map((p,k)=>[p,k]));
+  for(const p of posts){
+    let base=gmed;
+    if(dated&&pool.length>=5){
+      const self=pos.has(p), k=self?pos.get(p):pool.length; let lo=k-1,hi=self?k+1:k; const nb=[], want=Math.min(10,pool.length-(self?1:0)); let side=0;
+      while(nb.length<want){ const cl=lo>=0,ch=hi<pool.length; if(!cl&&!ch) break; if((side%2===0&&cl)||!ch) nb.push(pool[lo--].m); else nb.push(pool[hi++].m); side++; }
+      if(nb.length) base=med(nb);
+    }
+    p.base=base; p.score=(p.m+c)/(base+c);
+    p.label=p.fresh?'new':p.score>=2?'pop':p.score>=1.3?'above':p.score<=0.5?'flop':p.score<=1/1.3?'below':'typical';
+  }
+  for(let i=1;i<posts.length;i++) if(dated) posts[i].gap=(posts[i].d-posts[i-1].d)/864e5;
+  const A=posts.filter(p=>!p.fresh);
+  const hasTime=dated&&posts.filter(p=>p.t).length>=0.6*posts.length&&posts.some(p=>p.t&&(p.d.getHours()||p.d.getMinutes()));
+  const titled=A.filter(p=>p.title).length>=0.6*A.length&&A.length>0;
+  const mName=T.hdr[m.metric], mLow=mName.toLowerCase();
+  const tH=m.title>=0?norm(T.hdr[m.title]):'', noun=/caption|message|description|text|aciklama/.test(tH)?'captions':'titles';
+  const R={posts,A,dated,hasTime,titled,skip,nodate,tz,gmed,mName,mLow,noun,G:{},feats:[],words:[],eng:[],mom:null};
+  R.pops=A.filter(p=>p.score>=2).length; R.flops=A.filter(p=>p.score<=0.5).length;
+  R.top=A.length?A.reduce((a,b)=>b.score>a.score?b:a):null;
+  if(A.length>=8){
+    if(dated){
+      R.G.wd=groups(A,p=>p.d.getDay(),k=>DAYS[k]);
+      R.G.wd.sort((a,b)=>((a.k+6)%7)-((b.k+6)%7));
+      if(hasTime){ R.G.hr=groups(A.filter(p=>p.t),p=>Math.floor(p.d.getHours()/4),k=>p2(k*4)+':00–'+p2(k*4+4)+':00'); R.G.hr.sort((a,b)=>a.k-b.k); }
+      R.G.gap=groups(A.filter(p=>p.gap!=null&&isFinite(p.gap)),p=>GAP.findIndex(g=>p.gap>=g[0]&&p.gap<g[1]),k=>GAP[k][2]); R.G.gap.sort((a,b)=>a.k-b.k);
+      const k=Math.min(10,Math.floor(A.length/3));
+      if(k>=4){ const last=A.slice(-k),prev=A.slice(-2*k,-k),a=med(last.map(p=>p.m)),b=med(prev.map(p=>p.m)); if(b>0) R.mom={k,a,b,ch:a/b-1}; }
+    }
+    if(m.dur>=0){ R.G.dur=groups(A.filter(p=>isFinite(p.dur)&&p.dur>0),p=>DUR.findIndex(b=>p.dur>=b[0]&&p.dur<b[1]),k=>DUR[k][2]); R.G.dur.sort((a,b)=>a.k-b.k); }
+    if(m.type>=0){
+      const cnt=new Map(); for(const p of A) if(p.type){ const k=p.type.toLowerCase(); cnt.set(k,(cnt.get(k)||{n:0,l:p.type})); cnt.get(k).n++; }
+      const top=[...cnt].sort((a,b)=>b[1].n-a[1].n).slice(0,7).map(x=>x[0]);
+      R.G.type=groups(A.filter(p=>p.type),p=>{ const k=p.type.toLowerCase(); return top.includes(k)?k:'~other'; },k=>k==='~other'?'Other':cnt.get(k).l);
+      R.G.type.sort((a,b)=>b.n-a.n);
+    }
+    if(titled){
+      const TA=A.filter(p=>p.title);
+      const lens=TA.map(p=>[...p.title].length).sort((a,b)=>a-b), q=f=>lens[Math.min(lens.length-1,Math.floor(f*lens.length))];
+      const cuts=[...new Set([q(0.25),q(0.5),q(0.75)])];
+      const lb=[]; let lo=lens[0];
+      for(const c2 of cuts){ if(c2>=lo){ lb.push([lo,c2]); lo=c2+1; } }
+      if(lo<=lens[lens.length-1]) lb.push([lo,lens[lens.length-1]]);
+      if(lb.length>=2){
+        const bi=p=>{ const L=[...p.title].length, i=lb.findIndex(b=>L>=b[0]&&L<=b[1]); return i<0?null:i; }, rg=lb.map(()=>[Infinity,-Infinity]);
+        for(const p of TA){ const i=bi(p); if(i==null) continue; const L=[...p.title].length; if(L<rg[i][0]) rg[i][0]=L; if(L>rg[i][1]) rg[i][1]=L; }
+        R.G.tlen=groups(TA,bi,k=>rg[k][0]===rg[k][1]?String(rg[k][0]):rg[k][0]+'–'+rg[k][1]); R.G.tlen.sort((a,b)=>a.k-b.k);
+      }
+      for(const [id,ph,rx,tu,td] of FEATS){
+        const w=[],wo=[]; for(const p of TA) (rx.test(p.title)?w:wo).push(p.score);
+        if(w.length>=3&&wo.length>=3){ const mw=med(w),mo=med(wo); R.feats.push({id,ph,tu,td,n:w.length,restN:wo.length,md:mw,rest:mo,ratio:mw/mo,p:mwu(w,wo)}); }
+      }
+      const toks=TA.map(p=>tokens(p.title)), df=new Map();
+      for(const ts of toks) for(const w of ts) df.set(w,(df.get(w)||0)+1);
+      const maxDf=Math.max(3,Math.floor(TA.length*0.6));
+      const cand=[...df].filter(([w,n])=>n>=3&&n<=maxDf).sort((a,b)=>b[1]-a[1]).slice(0,300);
+      const sigs=new Map();
+      for(const [w] of cand){
+        const wi=[],wo=[]; let sig='';
+        TA.forEach((p,i)=>{ if(toks[i].has(w)){ wi.push(p.score); sig+=i+','; } else wo.push(p.score); });
+        if(wo.length<3) continue;
+        const same=sigs.get(sig); if(same){ same.alt.push(w); continue; }
+        const mw=med(wi),mo=med(wo), e={w,alt:[],n:wi.length,restN:wo.length,md:mw,rest:mo,ratio:mw/mo,p:mwu(wi,wo)};
+        R.words.push(e); sigs.set(sig,e);
+      }
+    }
+    for(const [key,lname] of [['shares','shares'],['saves','saves'],['comments','comments'],['likes','likes']]){
+      if(m[key]<0||m[key]===m.metric) continue;
+      const pr=[],ot=[]; for(const p of A){ if(!(p.m>0)||!isFinite(p[key])) continue; (p.score>=2?pr:ot).push(p[key]/p.m*1000); }
+      if(pr.length>=3&&ot.length>=3){ const a=med(pr),b=med(ot); R.eng.push({key,lname,mp:a,mo:b,ratio:b>0?a/b:(a>0?10:1),p:mwu(pr,ot),n:pr.length,restN:ot.length}); }
+    }
+  }
+  R.plays=buildPlays(R);
+  return R;
+}
+function conf(p,nmin){ if(p==null) return {t:'Trend: compares medians, no test',s:false}; return p<0.05&&nmin>=5?{t:'Strong signal, unlikely to be luck ('+fp(p)+')',s:true}:{t:'Worth testing, could still be luck ('+fp(p)+')',s:false}; }
+function buildPlays(R){
+  const out=[];
+  const add=(head,detail,tryTxt,r,p,nmin,kind)=>{ const up=r>=1; out.push({head,detail,tryTxt,big:up?fmtX(r):'−'+pctW(r),up,p,nmin,kind,str:Math.abs(Math.log(r))*(p!=null&&p<0.05?1:0.6)*Math.min(1,nmin/8)}); };
+  const bw=(gs,minR,maxR)=>{ let b=null,w=null; for(const g of gs||[]){ const nmin=Math.min(g.n,g.restN); if(nmin<4||g.p>=0.15||!isFinite(g.ratio)) continue; if(g.ratio>=minR&&(!b||g.ratio>b.ratio)) b=g; if(g.ratio<=maxR&&(!w||g.ratio<w.ratio)) w=g; } if(b&&w&&(gs||[]).filter(g=>g.n>=4).length<=2) w=null; return [b,w]; };
+  const det=(g,what,other)=>`${g.n} ${what}: median ${fmtX(g.md)} their usual. ${cap(other)}: ${fmtX(g.rest)}.`;
+  const nm=g=>Math.min(g.n,g.restN);
+  const G=R.G;
+  { const [b,w]=bw(G.wd,1.25,0.8);
+    if(b) add(`${b.lab} posts do ${fmtX(b.ratio)} better than other days`,det(b,`${b.lab} posts`,'other days'),`Put your strongest idea of the week on a ${b.lab} for the next three weeks.`,b.ratio,b.p,nm(b),'wd');
+    if(w) add(`${w.lab} posts do ${pctW(w.ratio)} worse than other days`,det(w,`${w.lab} posts`,'other days'),`Move ${w.lab} posts to ${b?b.lab:'another day'} for a few weeks and compare.`,w.ratio,w.p,nm(w),'wd'); }
+  { const [b,w]=bw(G.hr,1.25,0.8), z=R.tz?' Times are shown in your time zone.':' Times are as written in your file.';
+    if(b) add(`Posts published ${b.lab} do ${fmtX(b.ratio)} better`,det(b,`posts went out ${b.lab}`,'other times')+z,`Schedule your next posts between ${b.lab.replace('–',' and ')}.`,b.ratio,b.p,nm(b),'hr');
+    if(w) add(`Posts published ${w.lab} do ${pctW(w.ratio)} worse`,det(w,`posts went out ${w.lab}`,'other times')+z,`Avoid ${w.lab} for a while and compare.`,w.ratio,w.p,nm(w),'hr'); }
+  { const [b,w]=bw(G.dur,1.25,0.8);
+    if(b) add(`${cap(DUR[b.k][3])} videos do ${fmtX(b.ratio)} better`,det(b,`posts run ${DUR[b.k][2]}`,'other lengths'),`Cut your next videos to ${DUR[b.k][2]} where the story allows.`,b.ratio,b.p,nm(b),'dur');
+    if(w) add(`${cap(DUR[w.k][3])} videos do ${pctW(w.ratio)} worse`,det(w,`posts run ${DUR[w.k][2]}`,'other lengths'),`Trim or split videos that run ${DUR[w.k][2]}.`,w.ratio,w.p,nm(w),'dur'); }
+  { const [b,w]=bw(G.tlen,1.25,0.8), N=R.noun;
+    if(b) add(`${cap(N)} of ${b.lab} characters do ${fmtX(b.ratio)} better`,det(b,`${N} of ${b.lab} characters`,`other lengths`),`Aim for ${b.lab} characters in your next ${N}.`,b.ratio,b.p,nm(b),'tlen');
+    if(w) add(`${cap(N)} of ${w.lab} characters do ${pctW(w.ratio)} worse`,det(w,`${N} of ${w.lab} characters`,`other lengths`),`Rewrite ${N} that land at ${w.lab} characters.`,w.ratio,w.p,nm(w),'tlen'); }
+  { const [b,w]=bw(G.gap,1.25,0.8);
+    if(b) add(`Posts that go out ${GAP[b.k][3]} do ${fmtX(b.ratio)} better`,det(b,`posts went out ${GAP[b.k][3]}`,'the rest'),`Try spacing posts ${GAP[b.k][2].toLowerCase()} apart for the next few weeks.`,b.ratio,b.p,nm(b),'gap');
+    if(w) add(`Posts that go out ${GAP[w.k][3]} do ${pctW(w.ratio)} worse`,det(w,`posts went out ${GAP[w.k][3]}`,'the rest'),w.k===0?'Leave at least a day between posts.':w.k>=3?'Keep a steadier rhythm: long breaks seem to cost you.':'Compare a few weeks of tighter and looser spacing.',w.ratio,w.p,nm(w),'gap'); }
+  { const [b,w]=bw(G.type,1.25,0.8);
+    if(b&&b.k!=='~other') add(`${b.lab} posts do ${fmtX(b.ratio)} better than your other formats`,det(b,`${b.lab} posts`,'other formats'),`Shift more of your output to ${b.lab} posts.`,b.ratio,b.p,nm(b),'type');
+    if(w&&w.k!=='~other') add(`${w.lab} posts do ${pctW(w.ratio)} worse than your other formats`,det(w,`${w.lab} posts`,'other formats'),`Rethink ${w.lab} posts or make fewer of them.`,w.ratio,w.p,nm(w),'type'); }
+  for(const f of R.feats){
+    const nmin=Math.min(f.n,f.restN); if(nmin<4||f.p>=0.15) continue;
+    const N=R.noun, d=`${f.n} ${N} with ${f.ph}: median ${fmtX(f.md)} their usual. ${f.restN} without: ${fmtX(f.rest)}.`;
+    if(f.ratio>=1.25) add(`${cap(N)} with ${f.ph} do ${fmtX(f.ratio)} better`,d,f.tu,f.ratio,f.p,nmin,'feat');
+    else if(f.ratio<=0.8) add(`${cap(N)} with ${f.ph} do ${pctW(f.ratio)} worse`,d,f.td,f.ratio,f.p,nmin,'feat');
+  }
+  let wu=0,wd=0;
+  for(const w of [...R.words].sort((a,b)=>a.p-b.p)){
+    const nmin=Math.min(w.n,w.restN); if(nmin<4||w.p>=0.1) continue;
+    const d=`${w.n} posts mention it: median ${fmtX(w.md)} their usual. The other ${w.restN}: ${fmtX(w.rest)}.`+(w.alt.length?` It always comes with “${w.alt.join('”, “')}”.`:'');
+    if(w.ratio>=1.5&&wu<2){ wu++; add(`Posts that mention “${w.w}” do ${fmtX(w.ratio)} better`,d,`Make another post around “${w.w}”.`,w.ratio,w.p,nmin,'word'); }
+    else if(w.ratio<=0.67&&wd<1){ wd++; add(`Posts that mention “${w.w}” do ${pctW(w.ratio)} worse`,d,`Rethink the “${w.w}” angle, or test it once more.`,w.ratio,w.p,nmin,'word'); }
+  }
+  const TRY={shares:'Give people a reason to send your next posts to a friend.',saves:'Make posts worth saving: lists, how-tos and references.',comments:'End your next posts with a question people want to answer.',likes:'Look at what your pops do in the first seconds and repeat it.'};
+  const e=R.eng.filter(x=>x.ratio>=1.5&&x.p<0.15&&isFinite(x.ratio)).sort((a,b)=>b.ratio-a.ratio)[0];
+  if(e){ add(`Your pops earn ${fmtX(e.ratio)} more ${e.lname} per 1,000 ${R.mLow}`,`Median ${e.lname} per 1,000 ${R.mLow}: ${fmtN(e.mp)} on your pops, ${fmtN(e.mo)} on other posts.`,TRY[e.key],e.ratio,e.p,Math.min(e.n,e.restN),'eng'); out[out.length-1].str*=0.6; }
+  if(R.mom&&Math.abs(R.mom.ch)>=0.15){
+    const M=R.mom, up=M.ch>0;
+    out.push({head:`Your last ${M.k} posts are ${up?'up':'down'} ${Math.round(Math.abs(M.ch)*100)}%`,detail:`Median ${R.mLow} of your last ${M.k} posts: ${fmtN(M.a)}. The ${M.k} before them: ${fmtN(M.b)}.`,tryTxt:up?'Look at what changed in your recent posts and keep doing it.':'Compare your recent posts with your pops in the table below.',big:fmtPct(M.ch),up,p:null,nmin:M.k,kind:'mom',str:Math.abs(Math.log(1+M.ch))*0.5});
+  }
+  out.sort((a,b)=>b.str-a.str);
+  return out.slice(0,6);
+}
+
+/* ---------- rendering ---------- */
+function showMsg(t){ const el=$('#msg'); if(!t){ el.hidden=true; el.textContent=''; return; } el.textContent=t; el.hidden=false; }
+let toastT=0;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>{ el.style.display='none'; },2800); }
+function renderSrc(R){
+  const parts=[];
+  if(S.sample) parts.push('<span class="tag">Sample data: a made-up science channel. Load your own export to see your results.</span>');
+  else parts.push('<b>'+esc(S.name)+'</b>');
+  parts.push('<span>'+R.posts.length+' posts</span>');
+  if(R.dated&&R.posts.length) parts.push('<span>'+esc(fmtShortD(R.posts[0].d))+' – '+esc(fmtShortD(R.posts[R.posts.length-1].d))+'</span>');
+  parts.push('<span>scored by '+esc(R.mName)+'</span>');
+  const sk=R.skip+R.nodate; if(sk) parts.push('<span>'+sk+' row'+(sk>1?'s':'')+' skipped</span>');
+  $('#src').innerHTML=parts.join('');
+}
+function renderHero(R){
+  const head=$('#head');
+  if(R.A.length<8) head.textContent=R.posts.length?'Add a few more posts to see patterns':'No posts to score yet';
+  else if(R.plays.length) head.textContent=(R.plays.find(p=>p.kind!=='eng'&&p.kind!=='mom')||R.plays[0]).head;
+  else head.textContent='No clear pattern yet: your posts perform about the same';
+  const figs=[{b:String(R.pops),s:'pops: posts that did twice their usual or more',hot:true},{b:String(R.flops),s:'flops: half their usual or less'}];
+  if(R.mom) figs.push({b:fmtPct(R.mom.ch),s:`${R.mName} of your last ${R.mom.k} posts vs. the ${R.mom.k} before`});
+  else if(R.top) figs.push({b:fmtX(R.top.score),s:'your biggest pop against its usual'});
+  $('#figs').innerHTML=figs.map(f=>`<div class="fig${f.hot?' hot':''}"><b>${esc(f.b)}</b><span>${esc(f.s)}</span></div>`).join('');
+  $('#tlcap').textContent=(R.dated?`Each dot is one post, placed by date and ${R.mLow} on a log scale.`:`Each dot is one post in file order, by ${R.mLow} on a log scale. Add a date column for a timeline.`)+' Red dots popped, hollow dots flopped.'+(R.posts.some(p=>p.fresh)?' Dashed dots are under three days old.':'');
+  $('#tl').setAttribute('aria-label',`Timeline of ${R.posts.length} posts: ${R.pops} pops and ${R.flops} flops.`);
+}
+function renderPlays(R){
+  const el=$('#plays');
+  if(R.A.length<8){ el.innerHTML=`<p class="empty">Pop or Flop needs at least eight posts with a value in ${esc(R.mName)} that are more than three days old. This file has ${R.A.length}.</p>`; return; }
+  if(!R.plays.length){ el.innerHTML='<p class="empty">Nothing stands out yet. Your posts land close to their usual whatever the day, length or title. More posts, or a different success metric under Columns, may reveal a pattern.</p>'; return; }
+  el.innerHTML=R.plays.map(p=>{ const c=conf(p.p,p.nmin); return `<article class="play${p.up?' up':''}"><div class="big">${esc(p.big)}</div><div><h3>${esc(p.head)}</h3><p>${esc(p.detail)}</p><p class="try"><b>Try next:</b> ${esc(p.tryTxt)}</p><p class="conf${c.s?' s':''}">${esc(c.t)}</p></div></article>`; }).join('');
+}
+function rowsHTML(items,vl,nl){
+  const ax=`<div class="rw ax" aria-hidden="true"><span></span><span class="t0"><b style="left:25%">½×</b><b style="left:50%">1×</b><b style="left:75%">2×</b></span><span class="v">${esc(vl)}</span><span class="n">${esc(nl)}</span></div>`;
+  return items.map(it=>{
+    const lg=Math.max(-2,Math.min(2,Math.log2(it.v>0?it.v:0.25))), x=50+lg*25, left=Math.min(50,x), w=Math.max(0.8,Math.abs(x-50));
+    return `<div class="rw ${it.cls||''}"><span class="l">${esc(it.l)}${it.sub?`<small>${esc(it.sub)}</small>`:''}</span><span class="trk"><i style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%"></i></span><span class="v">${esc(fmtX(it.v))}</span><span class="n">${esc(it.n)}</span></div>`;
+  }).join('')+ax;
+}
+function gItems(gs){
+  let best=null; for(const g of gs) if(g.n>=3&&g.md>=1.15&&(!best||g.md>best.md)) best=g;
+  return gs.map(g=>({l:g.lab,v:g.md,n:g.n,cls:g===best?'best':g.n<3?'few':g.md<1?'lo':''}));
+}
+const panel=(t,body,note)=>`<div class="panel"><h3>${esc(t)}</h3>${body}${note?`<p class="pn">${esc(note)}</p>`:''}</div>`;
+function renderPatterns(R){
+  const out=[],G=R.G,miss=[];
+  if(R.A.length<8){ $('#pgrid').innerHTML='<p class="empty">Patterns appear once there are eight or more scored posts.</p>'; return; }
+  if(G.wd&&useful(G.wd)) out.push(panel('Day of week',rowsHTML(gItems(G.wd),'median','posts')));
+  if(G.hr&&useful(G.hr)) out.push(panel('Time of day',rowsHTML(gItems(G.hr),'median','posts'),R.tz?'In your time zone.':'As written in your file.'));
+  if(G.dur&&useful(G.dur)) out.push(panel('Video length',rowsHTML(gItems(G.dur),'median','posts')));
+  if(G.gap&&useful(G.gap)) out.push(panel('Time since the previous post',rowsHTML(gItems(G.gap),'median','posts')));
+  if(G.tlen&&useful(G.tlen)) out.push(panel(cap(R.noun.slice(0,-1))+' length in characters',rowsHTML(gItems(G.tlen),'median','posts')));
+  if(G.type&&useful(G.type)) out.push(panel('Format',rowsHTML(gItems(G.type),'median','posts')));
+  if(R.feats.length){
+    const fs=[...R.feats].sort((a,b)=>b.ratio-a.ratio);
+    out.push(panel(`What's in the ${R.noun.slice(0,-1)}`,rowsHTML(fs.map(f=>({l:'Has '+f.ph,v:f.ratio,n:f.n,cls:(f.p<0.05&&Math.min(f.n,f.restN)>=5&&f.ratio>1)?'best':f.ratio<1?'lo':''})),'vs. none','posts'),`Each bar compares ${R.noun} with the feature against ${R.noun} without it.`));
+  }
+  if(R.eng.length) out.push(panel(`Reactions per 1,000 ${R.mLow}`,rowsHTML(R.eng.map(e=>({l:cap(e.lname),sub:`${fmtN(e.mp)} on pops, ${fmtN(e.mo)} on the rest`,v:e.ratio,n:'',cls:e.ratio>=1.5&&e.p<0.05?'best':e.ratio<1?'lo':''})),'pops vs. rest',''),'How much more your pops get of each reaction, per view.'));
+  if(!R.dated) miss.push('a published date (for day, time and spacing)');
+  if(S.map.dur<0) miss.push('video length');
+  if(!R.titled) miss.push('titles or captions');
+  $('#pgrid').innerHTML=(out.join('')||'<p class="empty">No group in this file has enough posts to compare yet.</p>')+(miss.length?`<p class="empty">Not in this file: ${esc(miss.join(', '))}. If one of them is there under another name, pick it under Columns.</p>`:'');
+}
+function renderWords(R){
+  const el=$('#wgrid');
+  if(!R.titled){ el.innerHTML='<p class="empty">No titles or captions found. Pick the right column under Columns to see which words your pops use.</p>'; return; }
+  const ws=R.words;
+  const up=ws.filter(w=>w.ratio>=1.15).sort((a,b)=>b.ratio-a.ratio).slice(0,8);
+  const dn=ws.filter(w=>w.ratio<=0.87).sort((a,b)=>a.ratio-b.ratio).slice(0,8);
+  const it=w=>({l:[w.w].concat(w.alt).join(' + '),v:w.ratio,n:w.n,cls:(w.p<0.05&&Math.min(w.n,w.restN)>=4)?(w.ratio>1?'best':'lo'):(w.p>=0.3?'few':w.ratio<1?'lo':'')});
+  if(!up.length&&!dn.length){ el.innerHTML='<p class="empty">No word appears often enough, or makes enough of a difference, to show here yet.</p>'; return; }
+  el.innerHTML=(up.length?panel('Show up in your pops',rowsHTML(up.map(it),'vs. rest','posts')):'')+(dn.length?panel('Show up in your flops',rowsHTML(dn.map(it),'vs. rest','posts')):'');
+}
+const VERD={pop:'Pop',above:'Above usual',typical:'Typical',below:'Below usual',flop:'Flop',new:'Too new'};
+const LORD={pop:5,above:4,typical:3,below:2,flop:1,new:0};
+function filtered(){
+  const R=S.res; let list=R.posts.slice();
+  if(S.filter!=='all') list=list.filter(p=>p.label===S.filter);
+  const q=S.q.trim().toLowerCase(); if(q) list=list.filter(p=>p.title.toLowerCase().includes(q));
+  const k=S.sortK,dir=S.sortD;
+  const val=p=>k==='date'?(p.d?p.d.getTime():p.i):k==='title'?p.title.toLowerCase():k==='m'?p.m:k==='label'?LORD[p.label]+p.score/1e6:p.score;
+  list.sort((a,b)=>{ const x=val(a),y=val(b); return (x<y?-1:x>y?1:0)*dir||a.i-b.i; });
+  return list;
+}
+function renderTable(){
+  const R=S.res; if(!R) return;
+  const list=filtered(),per=25,pages=Math.max(1,Math.ceil(list.length/per));
+  if(S.page>=pages) S.page=pages-1;
+  const sl=list.slice(S.page*per,S.page*per+per);
+  $('#tb').innerHTML=sl.map(p=>{
+    const t=p.title||'Untitled post', link=/^https:\/\//i.test(p.link)?p.link:'';
+    return `<tr><td>${esc(p.d?fmtD(p.d,p.t):'Row '+(p.ri+1))}</td><td class="ttl">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</td><td class="num">${esc(fmtN(p.m))}</td><td class="num">${esc(fmtX(p.score))}</td><td><span class="vd ${p.label}">${VERD[p.label]}</span></td></tr>`;
+  }).join('')||'<tr><td colspan="5">No posts match.</td></tr>';
+  $('#tcount').textContent=list.length+' of '+R.posts.length+' posts';
+  $('#pg').textContent='Page '+(S.page+1)+' of '+pages;
+  $('#prev').disabled=S.page===0; $('#next').disabled=S.page>=pages-1;
+  $('#thM').textContent=R.mName;
+  document.querySelectorAll('#tbl th').forEach(th=>{ if(th.dataset.k===S.sortK) th.setAttribute('aria-sort',S.sortD>0?'ascending':'descending'); else th.removeAttribute('aria-sort'); });
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.filter)));
+  $('#fNew').hidden=!R.posts.some(p=>p.fresh);
+}
+
+/* ---------- timeline ---------- */
+function drawTL(){
+  const svg=$('#tl'),wrap=$('#tlw'),R=S.res;
+  if(!R||!R.posts.length){ svg.innerHTML=''; S.tl=[]; return; }
+  const W=wrap.clientWidth||600,H=wrap.clientHeight||320;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pts=R.posts,L=46,Rm=10,T=22,B=28;
+  let x0=Infinity,x1=-Infinity,minPos=Infinity,lo=Infinity,hi=-Infinity;
+  const xv=p=>R.dated?p.d.getTime():p.i;
+  for(const p of pts){ const x=xv(p); if(x<x0)x0=x; if(x>x1)x1=x; if(p.m>0&&p.m<minPos) minPos=p.m; if(p.base>0&&p.base<minPos) minPos=p.base; }
+  if(!isFinite(minPos)) minPos=1;
+  if(x1===x0){ x0-=1; x1+=1; }
+  const floorV=minPos/2, lv=v=>Math.log10(Math.max(v,floorV));
+  for(const p of pts){ for(const v of [p.m,p.base]){ const l=lv(v); if(l<lo)lo=l; if(l>hi)hi=l; } }
+  let y0=Math.floor(lo),y1=Math.ceil(hi); if(y1<=y0) y1=y0+1;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rm), Y=v=>T+(1-(lv(v)-y0)/(y1-y0))*(H-T-B);
+  let g='';
+  const ticks=[]; for(let e=y0;e<=y1;e++){ ticks.push(10**e); if(y1-y0<=2&&e<y1) ticks.push(3*10**e); }
+  for(const v of ticks){ const y=Y(v); g+=`<line x1="${L}" x2="${W-Rm}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${(y+4).toFixed(1)}" text-anchor="end">${esc(fmtN(v))}</text>`; }
+  if(R.dated){
+    const span=(x1-x0)/864e5, plotW=W-L-Rm;
+    const s=new Date(x0); s.setHours(0,0,0,0);
+    const marks=[];
+    if(span>=62){
+      const ppm=plotW/(span/30.44); const st=[1,2,3,6,12].find(k=>k*ppm>=70)||12;
+      const c=new Date(s.getFullYear(),s.getMonth()+1,1);
+      while(c.getTime()<=x1){ if(c.getMonth()%st===0||st===1) marks.push([c.getTime(),MON[c.getMonth()]+(c.getMonth()===0||!marks.length?' '+c.getFullYear():'')]); c.setMonth(c.getMonth()+1); }
+    } else {
+      const ppd=plotW/Math.max(1,span); const st=[1,2,7,14,28].find(k=>k*ppd>=70)||28;
+      const c=new Date(s); c.setDate(c.getDate()+1);
+      let i=0; while(c.getTime()<=x1){ if(i%st===0) marks.push([c.getTime(),MON[c.getMonth()]+' '+c.getDate()]); c.setDate(c.getDate()+1); i++; }
+    }
+    let lastX=-1e9;
+    for(const [t,lab] of marks){ const x=X(t); if(x-lastX<64||x>W-Rm-20) continue; lastX=x; g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${H-B}" y2="${H-B+5}" stroke="var(--grey)"/><text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${esc(lab)}</text>`; }
+  } else g+=`<text x="${L}" y="${H-6}">Posts in file order</text>`;
+  const bl=pts.filter(p=>!p.fresh);
+  if(bl.length>1) g+=`<polyline fill="none" stroke="var(--grey)" stroke-width="2" stroke-linejoin="round" points="${bl.map(p=>X(xv(p)).toFixed(1)+','+Y(p.base).toFixed(1)).join(' ')}"/>`;
+  const r=pts.length>400?2.6:pts.length>150?3.4:4.5;
+  S.tl=[];
+  let typ='',fl='',po='',nw='';
+  for(const p of pts){
+    const x=X(xv(p)),y=Y(p.m); S.tl.push({x,y,p});
+    const cxy=`cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"`;
+    if(p.label==='new') nw+=`<circle ${cxy} r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+    else if(p.label==='pop') po+=`<circle ${cxy} r="${r+1}" fill="var(--red)"/>`;
+    else if(p.label==='flop') fl+=`<circle ${cxy} r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>`;
+    else typ+=`<circle ${cxy} r="${r}" fill="var(--ink)" fill-opacity=".45"/>`;
+  }
+  g+=typ+fl+nw+po;
+  if(bl.length>1){ const lp=bl[bl.length-1]; let ly=Y(lp.base)+18; if(ly>H-B-4) ly=Y(lp.base)-10; g+=`<text class="hl" x="${W-Rm}" y="${ly.toFixed(1)}" text-anchor="end">your usual</text>`; }
+  const top=R.top;
+  if(top&&top.score>=2){
+    const x=X(xv(top)),y=Y(top.m), right=x<W*0.55, t=(top.title||'Top post'), tt=t.length>30?t.slice(0,29)+'…':t;
+    const ty=Math.max(14,y-12);
+    g+=`<text class="hl tp" x="${(right?x+10:x-10).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${right?'start':'end'}">${esc(tt)} · ${esc(fmtX(top.score))}</text>`;
+  }
+  svg.innerHTML=g;
+}
+function tipAt(e){
+  const R=S.res; if(!R||!S.tl.length) return;
+  const box=$('#tl').getBoundingClientRect(), mx=e.clientX-box.left, my=e.clientY-box.top;
+  let best=null,bd=30*30;
+  for(const q of S.tl){ const d=(q.x-mx)**2+(q.y-my)**2; if(d<bd){ bd=d; best=q; } }
+  const tip=$('#tip');
+  if(!best){ tip.style.display='none'; return; }
+  const p=best.p;
+  tip.innerHTML=`<b>${esc(p.title||'Untitled post')}</b>${esc(p.d?fmtD(p.d,p.t):'Row '+(p.ri+1))}<br>${esc(fmtN(p.m))} ${esc(R.mLow)} · ${esc(fmtX(p.score))} usual · ${esc(VERD[p.label])}`;
+  tip.style.display='block';
+  const tw=tip.offsetWidth,th=tip.offsetHeight,W=box.width;
+  let lx=best.x+12; if(lx+tw>W) lx=Math.max(0,best.x-tw-12);
+  let ty=best.y-th-10; if(ty<0) ty=Math.min(box.height-th,best.y+12);
+  tip.style.left=lx+'px'; tip.style.top=ty+'px';
+}
+
+/* ---------- run ---------- */
+function render(){
+  const R=S.res;
+  renderSrc(R); renderHero(R); renderPlays(R); renderPatterns(R); renderWords(R); renderTable(); drawTL();
+}
+function run(){
+  S.res=analyze();
+  const R=S.res, notes=[];
+  if(!R.posts.length) notes.push(`No rows had a number in ${R.mName}. Pick another success metric under Columns.`);
+  else if(R.dated&&!R.titled&&R.posts.length>20&&!R.hasTime){ const days=new Set(R.posts.map(p=>p.d.toDateString())); if(days.size===R.posts.length&&R.posts.slice(1).every(p=>Math.abs(p.gap-1)<0.05)) notes.push('This looks like one row per day, which means account totals rather than posts. Scores will compare days with each other.'); }
+  if(R.nodate>R.posts.length/2) notes.push(`${R.nodate} rows had a date Pop or Flop couldn't read. Check the date column under Columns.`);
+  showMsg(notes.join(' '));
+  render();
+}
+function ingest(rows,name,opt){
+  const tb=buildTable(rows), P=prof(tb.hdr,tb.data), mp=detectMap(P,opt&&opt.sample?null:prefs.metric);
+  if(mp.metric<0) throw new Error('No number column found, such as views or reach. Check that this is a per-post export, or paste the data with a header row.');
+  S.table=tb; S.prof=P; S.map=mp; S.name=name; S.sample=!!(opt&&opt.sample); S.order='auto';
+  S.page=0; S.filter='all'; S.q=''; $('#q').value='';
+  if(!(opt&&opt.keepSheets)) S.sheets=null;
+  run();
+}
+async function loadFile(f){
+  if(!f) return;
+  const name=f.name||'Your file';
+  $('#src').innerHTML='<span>Reading '+esc(name)+'…</span>';
+  try{
+    if(/\.(xlsx|xlsm|xls)$/i.test(name)){
+      $('#src').innerHTML='<span>Opening the Excel reader…</span>';
+      await ensureXLSX();
+      const wb=window.XLSX.read(await f.arrayBuffer(),{type:'array',cellNF:true});
+      const sheets=wb.SheetNames.map(n=>({n,rows:sheetRows(wb.Sheets[n])})).filter(s=>s.rows.length>1);
+      if(!sheets.length) throw new Error('This workbook has no sheet with data in it.');
+      let bi=0,bs=-1;
+      sheets.forEach((s,i)=>{ try{ const tb=buildTable(s.rows),mp=detectMap(prof(tb.hdr,tb.data)); const sc=(mp.metric>=0?1e7:0)+(mp.date>=0?1e6:0)+tb.data.length; if(sc>bs){bs=sc;bi=i;} }catch(e){} });
+      S.sheets=sheets; S.sheet=bi;
+      ingest(sheets[bi].rows,name+(sheets.length>1?' · '+sheets[bi].n:''),{keepSheets:true});
+    } else {
+      const text=decodeText(await f.arrayBuffer());
+      ingest(parseCSV(text),name);
+    }
+    toast('Analyzed '+name);
+    document.querySelector('.hero').scrollIntoView({block:'start'});
+  }catch(e){
+    if(S.res) renderSrc(S.res);
+    showMsg((e&&e.message)||'Could not read that file.');
+  }
+}
+
+/* ---------- sample ---------- */
+function csvCell(v){ const s=String(v); return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function sampleCSV(){
+  let s=271828>>>0;
+  const rnd=()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+  const gs=()=>{ let u=0,v=0; while(!u) u=rnd(); while(!v) v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const TOP=[['black holes',1.5],['the Moon',1],['the deep ocean',1.3],['volcanoes',1],['Mars',1.1],['the Sun',0.9],['sharks',1.15],['lightning',0.9],['your brain',1.2],['time',1],['dinosaurs',1.05],['gravity',0.95],['Saturn',1],['ants',0.85],['earthquakes',1]];
+  const TPL=[['What if {t} disappeared?',1.15],['{n} facts about {t} nobody told you',1.8],['The strange truth about {t}',1],['{T} explained in {n} seconds',1.7],['How scientists study {t}',0.95],['Is everything you know about {t} wrong?',1.1],['{T}, but at real scale',1],['I tried to explain {t} 🤯',0.85],['{n} things that would happen without {t}',1.75],['Science quiz: {t} edition',0.6],['The weirdest thing about {t} 🌍',0.85],['Nobody expected this from {t}',1],['Why scientists are obsessed with {t}',1.05]];
+  const HRS=[8,9,11,12,13,15,16,17,18,19,20,21,22,23];
+  const today=new Date(); today.setHours(0,0,0,0);
+  const list=[]; let cur=new Date(2026,0,5), prev=null, i=0;
+  const add=(d)=>{
+    const [topic,te]=pick(TOP), [tpl,pe]=pick(TPL), n=pick([3,5,7,10]);
+    const title=tpl.replace('{t}',topic).replace('{T}',cap(topic)).replace('{n}',n);
+    const long=rnd()<0.14, dur=long?Math.round(360+rnd()*540):Math.round(12+rnd()*46);
+    const gap=prev?(d-prev)/864e5:3;
+    let e=te*pe*(long?0.5:1);
+    const wd=d.getDay(); e*=wd===2?1.6:wd===4?1.25:wd===6?0.7:1;
+    const h=d.getHours(); e*=h>=16&&h<20?1.4:h<10?0.7:1;
+    if(gap<1) e*=0.6;
+    if(!long) e*=dur>=18&&dur<=35?1.3:dur>45?0.8:1;
+    let noise=Math.exp(0.35*gs()); if(rnd()<0.03) noise*=3+rnd()*4;
+    const base=1500*Math.exp(i*0.011), rel=e*noise, views=Math.max(40,Math.round(base*rel));
+    const likes=Math.round(views*(0.035+0.02*rnd())), comments=Math.round(views*(0.0012+0.002*rnd()));
+    const shares=Math.round(views*0.0011*Math.pow(rel,1.1)*Math.exp(0.3*gs())), saves=Math.round(views*(0.002+0.002*rnd())*(/facts|things/.test(tpl)?1.4:1));
+    list.push({d,mi:pick([0,15,30,45]),r:[long?'Video':'Short',dur,views,likes,comments,shares,saves],title});
+    prev=d; i++;
+  };
+  while(list.length<88){
+    const r=rnd(), g=r<0.12?0:r<0.86?1+Math.floor(rnd()*3):4+Math.floor(rnd()*6);
+    const d=new Date(cur); d.setDate(d.getDate()+g);
+    d.setHours(g===0?Math.min(23,(prev?prev.getHours():12)+3+Math.floor(rnd()*4)):pick(HRS),0,0,0);
+    if(prev&&d<=prev) continue;
+    add(d); cur=new Date(d); cur.setHours(0,0,0,0);
+  }
+  const lim=new Date(today); lim.setDate(lim.getDate()-4);
+  const weeks=Math.floor((lim-list[list.length-1].d)/(7*864e5));
+  for(const p of list) p.d.setDate(p.d.getDate()+weeks*7);
+  const fresh=new Date(today); fresh.setDate(fresh.getDate()-1); fresh.setHours(18,0,0,0); add(fresh);
+  const rows=[['Post','Published','Format','Duration (sec)','Views','Likes','Comments','Shares','Saves']];
+  for(const p of list){ const d=p.d; rows.push([p.title,d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(p.mi)].concat(p.r)); }
+  return rows.map(r=>r.map(csvCell).join(',')).join('\n');
+}
+function loadSample(){ try{ ingest(parseCSV(sampleCSV()),'Sample',{sample:true}); }catch(e){ showMsg('The sample could not load: '+(e&&e.message)); } }
+
+/* ---------- setup ---------- */
+function openSetup(){
+  if(!S.table){ toast('Load a file first'); return; }
+  const P=S.prof,m=S.map;
+  const opt=(sel,filter,none)=>(none?'<option value="-1">Not in this file</option>':'')+P.filter(filter).map(p=>`<option value="${p.ci}"${p.ci===sel?' selected':''}>${esc(p.h)}${p.ex?' · e.g. '+esc(p.ex):''}</option>`).join('');
+  const any=()=>true;
+  let h='';
+  if(S.sheets&&S.sheets.length>1) h+=`<label class="fl">Sheet<select id="s_sheet">${S.sheets.map((s,i)=>`<option value="${i}"${i===S.sheet?' selected':''}>${esc(s.n)}</option>`).join('')}</select></label>`;
+  for(const [k,lab] of ROLES){
+    const f=k==='metric'?(p=>p.num>=0.5):['likes','comments','shares','saves'].includes(k)?(p=>p.num>=0.5):any;
+    h+=`<label class="fl">${esc(lab)}<select id="s_${k}">${opt(m[k],f,k!=='metric')}</select></label>`;
+  }
+  const ao=S.map.date>=0?S.prof[S.map.date].ord:'mdy';
+  h+=`<label class="fl">Date order<select id="s_order"><option value="auto"${S.order==='auto'?' selected':''}>Automatic (${ao==='dmy'?'day first':'month first'})</option><option value="mdy"${S.order==='mdy'?' selected':''}>Month first: 03/25/2026</option><option value="dmy"${S.order==='dmy'?' selected':''}>Day first: 25/03/2026</option></select></label>`;
+  $('#setupBody').innerHTML=h;
+  const sh=$('#s_sheet');
+  if(sh) sh.addEventListener('change',()=>{ const i=+sh.value; try{ S.sheet=i; const base=S.name.split(' · ')[0]; ingest(S.sheets[i].rows,base+' · '+S.sheets[i].n,{keepSheets:true}); openSetup(); }catch(e){ showMsg(e.message); } });
+  const d=$('#dSetup'); if(!d.open) d.showModal();
+}
+function applySetup(){
+  const m={}; for(const [k] of ROLES){ const el=$('#s_'+k); m[k]=el?+el.value:-1; }
+  const seen=new Set(); for(const [k] of ROLES){ if(m[k]<0) continue; if(seen.has(m[k])&&k!=='metric'){ m[k]=-1; } seen.add(m[k]); }
+  if(m.metric<0){ toast('Pick a success metric'); return false; }
+  const oldMetric=S.map.metric;
+  S.map=m; S.order=$('#s_order').value;
+  if(m.metric!==oldMetric){ prefs.metric=S.prof[m.metric].nh; savePrefs(); }
+  S.page=0; run(); return true;
+}
+
+/* ---------- export ---------- */
+function summaryText(){
+  const R=S.res, L=[];
+  L.push(`Pop or Flop report: ${S.sample?'sample data':S.name}`);
+  L.push(`${R.posts.length} posts${R.dated&&R.posts.length?', '+fmtShortD(R.posts[0].d)+' to '+fmtShortD(R.posts[R.posts.length-1].d):''}, scored by ${R.mName}.`);
+  L.push(`Pops (2x usual or more): ${R.pops}. Flops (half of usual or less): ${R.flops}.`);
+  if(R.plays.length){ L.push('','What to do next:'); for(const p of R.plays) L.push(`- ${p.head}. ${p.detail} Try next: ${p.tryTxt} [${conf(p.p,p.nmin).t}]`); }
+  const tops=R.A.filter(p=>p.label==='pop').sort((a,b)=>b.score-a.score).slice(0,5);
+  if(tops.length){ L.push('','Top pops:'); for(const p of tops) L.push(`- ${p.title||'Untitled post'}: ${fmtX(p.score)} usual (${fmtN(p.m)} ${R.mLow})`); }
+  return L.join('\n');
+}
+function tableTSV(){
+  const R=S.res, c=s=>String(s).replace(/[\t\r\n]+/g,' ');
+  const rows=[['Published','Post',R.mName,'Usual','Score','Verdict']];
+  for(const p of filtered()) rows.push([p.d?fmtD(p.d,p.t):'',c(p.title),p.m,Math.round(p.base*100)/100,Math.round(p.score*100)/100,VERD[p.label]]);
+  return rows.map(r=>r.join('\t')).join('\n');
+}
+function scoredCSV(){
+  const R=S.res,T=S.table, byRow=new Map(R.posts.map(p=>[p.ri,p]));
+  const out=[T.hdr.concat(['Usual','Score','Verdict']).map(csvCell).join(',')];
+  T.data.forEach((r,ri)=>{ const p=byRow.get(ri); out.push(r.map(v=>csvCell(txt(v))).concat(p?[Math.round(p.base*100)/100,Math.round(p.score*100)/100,VERD[p.label]]:['','','']).join(',')); });
+  return out.join('\r\n');
+}
+function manualCopy(text,note){ $('#copyBox').value=text; $('#copyNote').textContent=note||'Your browser blocked automatic copying. Select the text below and copy it.'; const d=$('#dCopy'); if(!d.open) d.showModal(); $('#copyBox').focus(); $('#copyBox').select(); }
+function copyText(text,ok){
+  try{ const pr=navigator.clipboard&&navigator.clipboard.writeText(text); if(!pr) throw new Error('no clipboard'); pr.then(()=>toast(ok),()=>manualCopy(text)); }catch(e){ manualCopy(text); }
+}
+let dlCap=null;
+const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
+async function download(){
+  if(!S.res) return;
+  const text=scoredCSV(), base=(S.sample?'sample':S.name.split(' · ')[0].replace(/\.[^.]+$/,'')).replace(/[^\p{L}\p{N} ._-]+/gu,'').trim()||'posts', name=base+' scored.csv';
+  if(inClaude()){
+    try{ if(!dlCap) dlCap=await window.claude.use('downloads'); }catch(e){ dlCap=null; }
+    if(!dlCap){ manualCopy(text,'Downloads aren\'t available in this view. Copy the CSV below and paste it into a spreadsheet.'); return; }
+    try{ await dlCap.save({filename:name,data:text}); toast('Saved '+name); }
+    catch(e){ const c=e&&e.code; if(c==='declined') return; if(c==='rate_limited'){ toast('A save is already waiting. Try again in a moment.'); return; } manualCopy(text,'The download didn\'t go through here. Copy the CSV below instead.'); }
+    return;
+  }
+  const url=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'})), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1500);
+}
+
+/* ---------- events ---------- */
+$('#bLoad').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; loadFile(f); e.target.value=''; });
+$('#bSample').addEventListener('click',()=>{ loadSample(); toast('Sample loaded'); });
+$('#bSetup').addEventListener('click',openSetup);
+$('#sCancel').addEventListener('click',()=>$('#dSetup').close());
+$('#fSetup').addEventListener('submit',e=>{ e.preventDefault(); if(applySetup()) $('#dSetup').close(); });
+$('#bPaste').addEventListener('click',()=>{ $('#dPaste').showModal(); $('#pasteBox').focus(); });
+$('#pCancel').addEventListener('click',()=>$('#dPaste').close());
+$('#fPaste').addEventListener('submit',e=>{
+  e.preventDefault(); const t=$('#pasteBox').value;
+  if(!t.trim()){ toast('Paste some rows first'); return; }
+  try{ ingest(parseCSV(t),'Pasted data'); $('#dPaste').close(); toast('Analyzed pasted data'); }catch(err){ showMsg(err.message); $('#dPaste').close(); }
+});
+$('#cClose').addEventListener('click',()=>$('#dCopy').close());
+$('#q').addEventListener('input',e=>{ S.q=e.target.value; S.page=0; renderTable(); });
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{ S.filter=b.dataset.f; S.page=0; renderTable(); }));
+document.querySelectorAll('#tbl th button').forEach(b=>b.addEventListener('click',()=>{ const k=b.parentElement.dataset.k; if(S.sortK===k) S.sortD=-S.sortD; else { S.sortK=k; S.sortD=k==='title'?1:-1; } S.page=0; renderTable(); }));
+$('#prev').addEventListener('click',()=>{ if(S.page>0){ S.page--; renderTable(); } });
+$('#next').addEventListener('click',()=>{ S.page++; renderTable(); });
+$('#bCopySum').addEventListener('click',()=>{ if(S.res) copyText(summaryText(),'Summary copied'); });
+$('#bCopyTbl').addEventListener('click',()=>{ if(S.res) copyText(tableTSV(),'Table copied: paste it into a spreadsheet'); });
+$('#bDl').addEventListener('click',download);
+const tw=$('#tlw');
+tw.addEventListener('pointermove',tipAt);
+tw.addEventListener('pointerdown',tipAt);
+tw.addEventListener('pointerleave',()=>{ $('#tip').style.display='none'; });
+let dragN=0;
+const hasFiles=e=>!!(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'));
+window.addEventListener('dragenter',e=>{ if(!hasFiles(e)) return; e.preventDefault(); dragN++; $('#drop').classList.add('on'); });
+window.addEventListener('dragover',e=>{ if(hasFiles(e)) e.preventDefault(); });
+window.addEventListener('dragleave',e=>{ if(!hasFiles(e)) return; dragN=Math.max(0,dragN-1); if(!dragN) $('#drop').classList.remove('on'); });
+window.addEventListener('drop',e=>{ if(!hasFiles(e)) return; e.preventDefault(); dragN=0; $('#drop').classList.remove('on'); const f=e.dataTransfer.files&&e.dataTransfer.files[0]; loadFile(f); });
+const roTL=new ResizeObserver(()=>{ if(S.res) drawTL(); });
+roTL.observe(tw);
+if(inClaude()){ window.claude.use('downloads').then(d=>{ dlCap=d; $('#bDl').hidden=!d; },()=>{}); }
+loadSample();
+})();
+}
+</script>
+</body>
+</html>

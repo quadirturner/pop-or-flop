@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quadirturner.github.io/pop-or-flop/sitemap.xml
